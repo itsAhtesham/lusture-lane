@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #FFFEF9;
+  --color-cream: #FAF7F2;
+  --color-champagne: #F5E6D3;
+  --color-warm-white: #FDF8F0;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8D48B;
+  --color-gold-dark: #B8960C;
+  --color-rose-gold: #B76E79;
+  --color-charcoal: #2C2C2C;
+  --color-soft-gray: #6B6B6B;
+  --color-light-gray: #E8E4E0;
+
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-poppins);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-soft-gray);
+  font-family: var(--font-body), sans-serif;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), serif;
+    color: var(--color-charcoal);
+  }
+}
+
+/* Masonry layout for lookbook */
+.masonry-grid {
+  columns: 3;
+  column-gap: 1.5rem;
+}
+
+.masonry-grid > * {
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
